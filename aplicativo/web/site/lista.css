@@ -1,0 +1,35 @@
+/* segurar um cartao e leva-lo para outro lugar da lista */
+.peca.erguido{z-index:6}
+.peca.erguido .rotulo{position:relative;z-index:1;transition:opacity .18s} /* a sombra do cartao erguido passa por baixo do nome */
+.peca.andando .rotulo{opacity:0} /* andando, so o cartao vai na mao */
+.peca.erguido .chapa{transform:scale(1.045)!important;transition:transform .22s cubic-bezier(.2,.9,.3,1.5),box-shadow .22s;box-shadow:0 0 0 1px color-mix(in srgb,var(--tinta) 28%,#0000),0 4px 10px #0008,0 34px 50px -12px #000e}
+[data-tema=claro] .peca.erguido .chapa{box-shadow:0 0 0 1px var(--linha),0 4px 10px #0003,0 30px 46px -14px #0008}
+.mao{position:absolute;z-index:1;top:-13px;right:12px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tinta);color:var(--fundo);box-shadow:0 4px 12px #0007;pointer-events:none}
+.mao svg{width:19px}
+
+/* opcoes de um cartao */
+.opcoes-cartao .ficha-topo>div{flex:1;min-width:0}
+.volta-original{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:0 16px 0 13px;border-radius:22px;background:var(--campo);font-size:14.5px;font-weight:500;white-space:nowrap}
+.volta-original em{display:grid;width:19px}
+.volta-original svg{width:19px}
+.opcoes-cartao .grupo{margin-top:12px;padding-inline:14px}
+.opcoes-cartao .grupo .linha{min-height:62px}
+
+/* frente e verso, lado a lado */
+.lados{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:8px;align-items:start;margin:8px 0 12px}
+.lado{display:grid;justify-items:center;align-content:start;gap:9px;min-width:0}
+.lado-foto{display:block;width:100%;padding:0;filter:drop-shadow(0 8px 12px #0007);transition:transform .12s}
+.lado-foto:active{transform:scale(.97)}
+.lado-foto img{display:block;width:100%;height:100%;opacity:0;transition:opacity .25s}
+.lado-foto img.veio{opacity:1}
+.lados.em-pe .lado-foto{width:auto;height:150px}
+.lado b{font:600 15px/1.3 var(--titulo);letter-spacing:-.012em}
+.lado-limpa{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border-radius:22px;background:var(--campo);font-size:14.5px;font-weight:500}
+.lado-limpa em{display:grid;width:18px}
+.lado-limpa svg{width:18px}
+.lado-troca{display:grid;justify-items:center;gap:5px;width:54px;margin-top:max(0px,calc((100vw - 110px)*.157 - 24px));font-size:12px;font-weight:500;color:var(--tinta2)}
+.lados.em-pe .lado-troca{margin-top:50px}
+.lado-troca em{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--campo);color:var(--tinta);transition:transform .12s}
+.lado-troca:active em{transform:scale(.93)}
+.lado-troca svg{width:23px}
+.folha-lados .f-pe .leve:disabled{opacity:.4}

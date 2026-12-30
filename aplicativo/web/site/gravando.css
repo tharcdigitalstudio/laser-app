@@ -1,0 +1,34 @@
+/* a gravacao correndo enquanto a pessoa usa o resto, e o botao Salvar do cartao */
+#andamento{flex:none;position:relative;z-index:3;display:flex;align-items:center;gap:14px;margin:8px 16px 0;padding:9px 12px 11px 16px;min-height:62px;border-radius:20px;background:var(--folha);box-shadow:inset 0 0 0 1px var(--linha),0 10px 26px #0005;text-align:left;overflow:hidden}
+#andamento[hidden]{display:none}
+#andamento b{flex:none;min-width:52px;font:600 21px/1 var(--titulo);letter-spacing:-.03em;font-feature-settings:"tnum"}
+#andamento b svg{width:26px}
+#andamento[data-e=pronta] b{color:var(--certo)}
+#andamento[data-e=parou] b{color:var(--perigo)}
+#andamento span{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.3}
+#andamento small{display:block;font-weight:400;font-size:13px;color:var(--tinta2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#andamento u{flex:none;color:var(--tinta3)}#andamento u svg{width:20px}
+#andamento i{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0)*100%);background:var(--laser);transition:width .4s linear}
+#andamento[data-e=pronta] i{background:var(--certo)}#andamento[data-e=parou] i{background:var(--perigo)}
+.teclando #andamento{display:none}
+.g-rotulo{display:block;min-height:17px;font-size:13px;color:var(--tinta2);margin-top:-2px}
+.sair{display:flex;align-items:center;gap:6px;padding:0 16px 0 12px}
+.sair i svg{width:18px}
+.segue{flex:1;text-align:right;font-size:13.5px;color:var(--tinta2)}
+.gravando .g-topo h2{font-size:19px}
+.salvar{background:var(--acao);color:var(--acao-tinta);padding:0 16px}
+.salvar[hidden]{display:none}
+.com-andamento #aviso{margin-top:76px}
+/* o tempo que falta, na tela da gravacao e antes de ligar o laser */
+.g-num .g-decorrido{font-size:18px;line-height:1.35;color:var(--tinta)}
+.g-decorrido small{display:block;font-size:13px;color:var(--tinta3)}
+.g-prazo{margin-top:14px;padding-bottom:2px;font-feature-settings:"tnum"}
+.g-falta{font:500 19px/1.3 var(--titulo);letter-spacing:-.02em}
+.g-falta b{font-weight:600;color:var(--laser);white-space:nowrap}
+.g-fim{margin-top:3px;font-size:14px;line-height:1.4;color:var(--tinta2)}
+.prazo{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;margin:-2px 0 8px;font-feature-settings:"tnum"}
+.prazo[hidden]{display:none}
+.prazo span:first-child{font:500 18px/1.4 var(--titulo);letter-spacing:-.015em}
+.prazo b{font-weight:600;color:var(--laser)}
+.prazo span+span{font-size:14px;color:var(--tinta2)}
+@media(max-height:680px){.g-prazo{margin-top:10px}.g-falta{font-size:17px}}

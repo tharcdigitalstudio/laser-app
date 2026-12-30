@@ -1,0 +1,5 @@
+plugins { id 'java' }
+repositories { google(); mavenCentral() }
+configurations { peca }
+dependencies { peca 'org.robolectric:robolectric:4.16', 'junit:junit:4.13.2', 'androidx.test:monitor:1.7.2@aar' }
+tasks.register('copia', Copy) { from configurations.peca; into 'lib' }

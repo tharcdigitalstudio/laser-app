@@ -1,0 +1,6 @@
+-keep public class com.zirtuno.laser.Tela { public <init>(); }
+-keep public class com.zirtuno.laser.Servico { public <init>(); }
+-keep public class com.zirtuno.laser.Vitrine { public <init>(); }
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-keepattributes *Annotation*
+-dontobfuscate

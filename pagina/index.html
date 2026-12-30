@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cartão Zirtuno</title>
+<meta name="claude:search" content="Cartão de visita de alumínio preto da Zirtuno, em 3D, com luz de estúdio e borda prateada. A pessoa gira o cartão, vira para o verso, aproxima para ver a gravação e troca nome, telefone e e-mail. Baixa os arquivos JPG e SVG para gravar a laser na DAJA DJ6, com medidas. Também: business card, cartão de metal, gravação a laser, mockup 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Inter:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --fundo:light-dark(#f6f7f8,#0b0c0e);
+  --folha:light-dark(#fff,#15171a);
+  --tinta:light-dark(#0a0b0d,#f3f5f7);
+  --tinta2:light-dark(#5c6269,#9fa5ac);
+  --tinta3:light-dark(#a6acb3,#565c64);
+  --linha:light-dark(#dce0e3,#2a2e33);
+  --anel:0 0 0 1px light-dark(#0a0b0d14,#ffffff17);
+  --sombra:0 0 0 1px light-dark(#0a0b0d14,#ffffff17),0 8px 24px -4px light-dark(#0a0b0d1f,#00000080);
+  --titulo:Geist,Inter,system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.55 Inter,system-ui,sans-serif;letter-spacing:-.011em;overflow-x:clip}
+h1,h2,h3,p,figure,ol,fieldset{margin:0;padding:0;border:0}
+h1,h2{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,44px)}
+h2{font-size:clamp(28px,3vw,34px)}
+h3{font-size:17px;font-weight:500;line-height:1.4}
+p{color:var(--tinta2);max-width:62ch;text-wrap:pretty}
+img,canvas,svg{display:block;max-width:100%}
+.miolo{width:min(1120px,100% - max(10vw,32px));margin-inline:auto}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* controles */
+button{appearance:none;border:0;border-radius:.75rem;min-height:44px;padding:0 18px;background:var(--folha);color:var(--tinta);box-shadow:var(--anel);font:500 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.006em;cursor:pointer;transition:background .16s,color .16s,transform .16s}
+button:active{transform:scale(.98)}
+button.forte{background:var(--tinta);color:var(--fundo);box-shadow:none}
+button[aria-pressed=true]{background:var(--tinta);color:var(--fundo)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.seg{display:inline-flex;border-radius:.75rem;background:var(--folha);box-shadow:var(--anel)}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:.75rem;font-weight:500;font-size:15px;letter-spacing:-.006em;color:var(--tinta2);white-space:nowrap;transition:background .16s,color .16s}
+.seg input:checked+span{background:var(--tinta);color:var(--fundo)}
+.seg input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:3px}
+@media(hover:hover){
+  button:not(.forte):not([aria-pressed=true]):not(:disabled):hover{background:color-mix(in oklab,var(--folha),var(--tinta) 6%)}
+  .seg label:hover input:not(:checked)+span{color:var(--tinta)}
+}
+
+/* palco */
+.palco{padding-top:clamp(24px,3.4vw,44px)}
+.palco header p{margin-top:10px}
+.palco header,.palco .miolo{position:relative;z-index:1}
+.palco header{pointer-events:none}
+#cena{--folga:64px;width:100%;max-width:1400px;height:calc(clamp(300px,58vh,620px) + 2*var(--folga));margin:calc(-1*var(--folga)) auto;touch-action:pan-y;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;opacity:0;clip-path:inset(0 0 round 0);transition:opacity .5s,clip-path .7s cubic-bezier(.3,.7,.2,1)}
+#cena.pronta{opacity:1}
+#cena.perto{cursor:zoom-out;touch-action:none;clip-path:inset(calc(var(--folga) + 24px) max(5vw,16px,(100% - 1120px)/2) calc(var(--folga) + 18px) round 1rem)}
+.comandos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.dica{margin:14px auto 0;text-align:center;font-size:15px}
+
+/* dados e arquivos */
+.dados{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);padding-top:clamp(56px,7vw,96px)}
+.dados h2{margin-bottom:24px}
+.campo{display:block;margin-bottom:18px;font-size:15px;color:var(--tinta2)}
+.campo input{display:block;width:100%;height:50px;margin-top:6px;padding:0 16px;border:0;border-radius:.75rem;background:var(--folha);box-shadow:var(--anel);color:var(--tinta);font:400 17px/1 Inter,system-ui,sans-serif;letter-spacing:-.011em}
+.campo input:focus-visible{outline-offset:1px}
+.aviso{font-size:15px;min-height:1.55em}
+.arquivos{display:grid;gap:0;box-shadow:0 1px 0 var(--linha)}
+.arquivo{display:grid;grid-template-columns:144px minmax(0,1fr) auto;gap:22px;align-items:center;padding:16px 0;border-top:1px solid var(--linha)}
+.arquivo canvas{width:144px;height:108px;border-radius:.375rem;background:#fff;box-shadow:var(--anel)}
+.arquivo p{font-size:15px;line-height:1.45}
+.acoes{display:flex;gap:8px}
+.espessura{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+.espessura p{font-size:15px;flex:1 1 220px}
+.nota{margin-top:18px;font-size:15px}
+
+/* fotos */
+.foto{margin-top:clamp(64px,9vw,128px)}
+.foto>img{width:100%;height:auto;aspect-ratio:20/9;object-fit:cover}
+.legenda{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(40px,6vw,88px);padding-top:clamp(28px,3.4vw,44px)}
+.legenda p+p{margin-top:.7em}
+.textura{padding-top:clamp(64px,9vw,128px)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);margin-top:clamp(28px,3.4vw,44px)}
+.par img{width:100%;height:auto;border-radius:1rem}
+.par h3{margin-top:16px}
+.par p{font-size:16px}
+
+/* medidas */
+.medidas{padding-top:clamp(64px,9vw,128px)}
+.pranchas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);margin-top:clamp(20px,2.6vw,32px)}
+.pranchas svg{width:100%;overflow:visible}
+svg text{font:400 13px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;fill:var(--tinta2);paint-order:stroke;stroke:var(--fundo);stroke-width:6px;stroke-linejoin:round}
+
+/* gravar */
+.gravar{padding-block:clamp(64px,9vw,128px) clamp(72px,9vw,136px)}
+.botao{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:.75rem;background:var(--tinta);color:var(--fundo);font-weight:500;font-size:15px;text-decoration:none}
+.gravar p+p{margin-top:20px}
+
+@media(max-width:860px){
+  .pranchas{grid-template-columns:minmax(0,1fr);gap:32px}
+  .dados,.legenda{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  #cena{--folga:44px;height:calc(clamp(250px,66vw,400px) + 2*var(--folga))}
+  .palco header p{font-size:16px}
+  .par{grid-template-columns:minmax(0,1fr)}
+  .par{gap:32px}
+  .foto>img{aspect-ratio:2/1;object-position:44% 50%}
+  .arquivo{grid-template-columns:112px minmax(0,1fr);gap:14px 18px}
+  .arquivo canvas{width:112px;height:84px}
+  .acoes{grid-column:1/-1}
+  .acoes button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="palco" aria-labelledby="t-cartao">
+  <header class="miolo">
+    <h1 id="t-cartao">Cartão Zirtuno</h1>
+    <p>Alumínio preto, 86 × 54 mm. Um por pessoa.</p>
+  </header>
+  <canvas id="cena" role="img" aria-label="Cartão de alumínio preto"></canvas>
+  <div class="miolo">
+    <div class="comandos">
+      <fieldset class="seg"><legend class="so-leitor">Lado do cartão</legend>
+        <label><input type="radio" name="lado" id="lado-frente" value="0" checked><span>Frente</span></label>
+        <label><input type="radio" name="lado" id="lado-verso" value="1"><span>Verso</span></label>
+      </fieldset>
+      <button type="button" id="lupa" aria-pressed="false">Ver de perto</button>
+    </div>
+    <p class="dica" id="dica">Arraste para girar.</p>
+  </div>
+</section>
+
+<div class="dados miolo">
+  <section aria-labelledby="t-dados">
+    <h2 id="t-dados">Dados da pessoa</h2>
+    <label class="campo">Nome<input id="nome" name="nome" autocomplete="off" spellcheck="false" maxlength="48"></label>
+    <label class="campo">Telefone<input id="tel" name="tel" inputmode="tel" autocomplete="off" maxlength="24"></label>
+    <label class="campo">E‑mail<input id="email" name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"></label>
+    <p class="aviso" id="aviso" role="status">Confira o e‑mail antes de gravar.</p>
+    <p class="nota">Sem cargo e sem site: o endereço já está no e‑mail.</p>
+  </section>
+
+  <section aria-labelledby="t-arquivos">
+    <h2 id="t-arquivos">Arquivos para gravar</h2>
+    <div class="arquivos">
+      <div class="arquivo">
+        <canvas id="mini-l" role="img" aria-label="Arquivo do lugar do cartão: o contorno da chapa, aberto à direita"></canvas>
+        <div><h3>1. Lugar do cartão</h3><p>Num papelão preso na base. O laser desenha onde a chapa encaixa.</p></div>
+        <div class="acoes"><button type="button" class="forte" data-face="l" data-tipo="jpg">Baixar JPG</button></div>
+      </div>
+      <div class="arquivo">
+        <canvas id="mini-t" role="img" aria-label="Arquivo do teste"></canvas>
+        <div><h3>2. Teste</h3><p>Numa chapa que possa estragar. Mostra o ajuste do laser e a espessura.</p></div>
+        <div class="acoes"><button type="button" class="forte" data-face="t" data-tipo="jpg">Baixar JPG</button></div>
+      </div>
+      <div class="arquivo">
+        <canvas id="mini-f" role="img" aria-label="Arquivo da frente"></canvas>
+        <div><h3>3. Frente</h3><p>Com os dados da pessoa.</p></div>
+        <div class="acoes"><button type="button" class="forte" data-face="f" data-tipo="jpg">Baixar JPG</button><button type="button" data-face="f" data-tipo="svg">SVG</button></div>
+      </div>
+      <div class="arquivo">
+        <canvas id="mini-v" role="img" aria-label="Arquivo do verso"></canvas>
+        <div><h3>4. Verso</h3><p>Na mesma chapa, virada. Igual para todo mundo.</p></div>
+        <div class="acoes"><button type="button" class="forte" data-face="v" data-tipo="jpg">Baixar JPG</button><button type="button" data-face="v" data-tipo="svg">SVG</button></div>
+      </div>
+    </div>
+    <div class="espessura">
+      <fieldset class="seg"><legend class="so-leitor">Espessura do traço no arquivo</legend>
+        <label><input type="radio" name="fio" id="fio-a" value="A"><span>A, fina</span></label>
+        <label><input type="radio" name="fio" id="fio-b" value="B" checked><span>B, média</span></label>
+        <label><input type="radio" name="fio" id="fio-c" value="C"><span>C, forte</span></label>
+      </fieldset>
+      <p>Comece pela B. O teste mostra se a sua máquina pede outra.</p>
+    </div>
+    <p class="nota" id="recado" role="status">O JPG é o que a DJ6 lê: 80 × 60 mm, preto onde o laser queima. O SVG serve para outra máquina ou para uma gráfica.</p>
+  </section>
+</div>
+
+<figure class="foto">
+  <img src="letra.webp" width="2400" height="1080" alt="Nome gravado no cartão visto muito de perto, com a luz caindo da esquerda para a direita">
+  <figcaption class="legenda miolo">
+    <h2>Um traço só</h2>
+    <div>
+      <p>O alfabeto foi desenhado para este cartão. Nome, telefone e e‑mail têm a mesma linha de 0,16 mm, com pontas redondas. No arquivo, cada haste cai na grade de 0,05 mm do laser.</p>
+      <p>As imagens são simulação. No metal, as curvas têm degraus de 0,05 mm, invisíveis à distância de leitura.</p>
+    </div>
+  </figcaption>
+</figure>
+
+<section class="textura miolo" aria-labelledby="t-textura">
+  <div class="legenda" style="padding-top:0">
+    <h2 id="t-textura">Três texturas</h2>
+    <div>
+      <p>O laser só faz uma coisa: tira o preto até o prata do alumínio. Quem muda a textura é o desenho. Em linhas, o metal parece escovado. Em pontos, jateado. Cheio, polido.</p>
+      <p>O relevo é de luz e sombra. A DJ6 não escava alumínio.</p>
+    </div>
+  </div>
+  <div class="par">
+    <figure>
+      <img src="simbolo.webp" width="2000" height="1250" loading="lazy" alt="Frente de perto: o símbolo inteiro em metal cheio, pequeno, acima do nome">
+      <figcaption><h3>Frente</h3><p>O símbolo em metal cheio, com 8,4 mm. O resto é linha fina e preto.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="verso.webp" width="2000" height="1250" loading="lazy" alt="Verso de perto: o símbolo em linhas prata, a esfera cheia e a sombra preta sobre o fundo de pontos">
+      <figcaption><h3>Verso</h3><p>Corpo em linhas, esfera em metal cheio, fundo em pontos. A sombra é o próprio preto da chapa.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="medidas miolo" aria-labelledby="t-medidas">
+  <div class="legenda" style="padding-top:0">
+    <h2 id="t-medidas">Medidas</h2>
+    <p>A margem é a mesma nos quatro lados: 9 mm, um sexto da altura. O nome fica no centro exato da chapa. Tudo em milímetros.</p>
+  </div>
+  <div class="pranchas">
+    <svg id="prancha-f" role="img" aria-label="Frente com medidas: 86 por 54 mm, margem de 9 mm, nome com 2,4 mm de altura, contatos com 1,5 mm"></svg>
+    <svg id="prancha-v" role="img" aria-label="Verso com medidas: símbolo com 36 mm de altura, no centro"></svg>
+  </div>
+</section>
+
+<section class="gravar miolo" aria-labelledby="t-gravar">
+  <div class="legenda" style="padding-top:0">
+    <h2 id="t-gravar">Gravar na DJ6</h2>
+    <div>
+      <p>O passo a passo está em outra página, feita para acompanhar pelo celular ao lado da máquina: aplicativo, conexão, foco, teste, frente e verso.</p>
+      <p><a class="botao" href="https://claude.ai/artifact/FHVuwwxAjgj9z2J8VcNK88">Abrir o tutorial</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="letra.js"></script>
+<script src="marca.js"></script>
+<script src="verso.js"></script>
+<script src="grao.js"></script>
+<script src="arte.js"></script>
+<script src="cena.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

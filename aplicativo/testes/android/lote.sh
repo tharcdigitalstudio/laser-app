@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/409297747384/scratchpad/robo; (for s in 31 35 36; do ./roda.sh TelaTest $s 100 & done; wait) 2>&1 | grep -v "^Picked"; (for s in 31 35 36; do ./roda.sh RadioTest $s 100 & done; wait) 2>&1 | grep -v "^Picked"; echo fim

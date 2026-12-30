@@ -1,0 +1,26 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.zirtuno</groupId><artifactId>laser-web</artifactId><version>1</version>
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source><maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><teavm>0.17.1</teavm>
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.teavm</groupId><artifactId>teavm-classlib</artifactId><version>${teavm}</version></dependency>
+    <dependency><groupId>org.teavm</groupId><artifactId>teavm-jso</artifactId><version>${teavm}</version></dependency>
+    <dependency><groupId>org.json</groupId><artifactId>json</artifactId><version>20250107</version></dependency>
+  </dependencies>
+  <build>
+    <sourceDirectory>${fontes}</sourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.teavm</groupId><artifactId>teavm-maven-plugin</artifactId><version>${teavm}</version>
+        <executions><execution><goals><goal>compile</goal></goals><configuration>
+          <mainClass>com.zirtuno.laser.Web</mainClass>
+          <asyncEnabled>true</asyncEnabled><minifying>true</minifying><optimizationLevel>ADVANCED</optimizationLevel>
+          <targetDirectory>${project.build.directory}/js</targetDirectory><targetFileName>motor.js</targetFileName>
+        </configuration></execution></executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

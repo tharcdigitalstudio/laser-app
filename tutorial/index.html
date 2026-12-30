@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gravar na DJ6</title>
+<meta name="claude:search" content="Tutorial passo a passo para gravar um cartão de alumínio preto na gravadora a laser DAJA DJ6 com um celular Samsung e o aplicativo Engraver: instalar o app em português, conectar por Bluetooth, acertar o foco, marcar o lugar do cartão num papelão, fazer o teste, gravar frente e verso. Tem também o caminho pelo computador. A pessoa marca cada passo feito e anota o resultado do teste. Também: guia da DJ6, manual em português, gravação a laser em metal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --fundo:light-dark(#f6f7f8,#0b0c0e);
+  --folha:light-dark(#fff,#15171a);
+  --tinta:light-dark(#0a0b0d,#f3f5f7);
+  --tinta2:light-dark(#555b62,#a6acb3);
+  --linha:light-dark(#dce0e3,#2a2e33);
+  --feixe:light-dark(#0091ab,#00e3fe);
+  --anel:0 0 0 1px light-dark(#0a0b0d14,#ffffff17);
+  --titulo:Geist,Inter,system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.55 Inter,system-ui,sans-serif;letter-spacing:-.011em;overflow-x:clip}
+h1,h2,h3,p,figure,ol,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
+h1,h2{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,32px)}
+h3{font-size:17px;font-weight:500;line-height:1.4}
+p,li,dd{text-wrap:pretty}
+b,strong{font-weight:500;color:var(--tinta)}
+a{color:inherit;text-underline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.miolo{width:min(1080px,100% - max(10vw,32px));margin-inline:auto}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+
+/* abertura */
+.abre{background:#0b0c0e;color:#f3f5f7}
+.abre .miolo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px;align-items:center;padding-block:clamp(28px,5vw,64px)}
+.abre p{margin-top:14px;max-width:38ch;color:#a6acb3}
+.abre svg{max-width:600px;margin-inline:auto}
+.abre text{font:500 16.5px Inter,system-ui,sans-serif;letter-spacing:-.01em;fill:#c9ced3}
+
+/* antes de ligar */
+.antes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;padding-block:clamp(32px,4vw,48px)}
+.antes h2{grid-column:1/-1}
+.antes p{color:var(--tinta2);border-top:2px solid var(--tinta);padding-top:12px}
+
+/* passos */
+.passos{list-style:none;border-top:1px solid var(--linha)}
+.passo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 20px;padding-block:clamp(30px,4vw,48px);border-bottom:1px solid var(--linha)}
+.feito{appearance:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--folha);color:var(--tinta);box-shadow:var(--anel);font:600 17px/1 var(--titulo);cursor:pointer;display:grid;place-items:center;transition:background .16s,color .16s}
+.feito svg{display:none;width:20px}
+.feito[aria-pressed=true]{background:var(--tinta);color:var(--fundo)}
+.feito[aria-pressed=true] svg{display:block}
+.feito[aria-pressed=true] span{display:none}
+.passo h2{padding-top:7px}
+.corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px 56px;margin-top:16px;align-items:start}
+.so{grid-template-columns:minmax(0,1fr)}
+.so>ul{max-width:640px}
+.so>.nota{margin-top:-4px}
+.corpo ul{padding-left:1.15em;color:var(--tinta2)}
+.so>ol{max-width:640px;padding-left:1.35em;color:var(--tinta2)}
+.corpo li+li{margin-top:10px}
+.corpo ul{list-style:disc}
+.corpo li::marker{color:var(--tinta2)}
+figcaption,.nota{font-size:15px;line-height:1.5;color:var(--tinta2);margin-top:12px}
+.nota{max-width:640px}
+.botao{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 18px;border-radius:.75rem;background:var(--tinta);color:var(--fundo);font-weight:500;font-size:15px;text-decoration:none}
+.leve{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1px light-dark(#0a0b0d3d,#ffffff45)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acoes .botao{margin-top:0}
+kbd{font:500 .94em Inter,system-ui,sans-serif;color:var(--tinta);background:var(--folha);box-shadow:var(--anel);border-radius:.375rem;padding:1px 7px;white-space:nowrap}
+
+/* as quatro imagens */
+.arq{white-space:nowrap}
+.quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px}
+.quatro h3{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.quatro h3 span{font:600 17px/1 var(--titulo)}
+.quatro p{font-size:15px;line-height:1.45;color:var(--tinta2);margin-top:2px}
+
+/* telas do app */
+
+
+
+.app{background:#22272b;color:#e9ecef;border-radius:1.125rem;padding:16px 18px 20px;font-size:15px;box-shadow:0 0 0 1px light-dark(transparent,#363c42)}
+.app+.app,.app+figure,figure+.app{margin-top:16px}
+.app header{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:500;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #3a4147}
+.app header b,.app .liga{color:#7fe9ff;font-weight:500}
+.app svg{width:22px;flex:none}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px}
+.linha b{display:flex;align-items:center;flex:0 0 52%;min-height:38px;padding:0 14px;border-radius:.5rem;box-shadow:inset 0 0 0 1px #474e55;color:#e9ecef;font-size:17px}
+.linha .chave{box-shadow:inset 0 0 0 2px #00d5f0}
+.pino{display:grid;place-items:center;width:58px;height:52px;margin:12px auto 0;border-radius:.75rem;background:#12475a;color:#4fe3ff}
+.barra{display:grid;gap:9px;margin-top:14px}
+.barra i{display:block;height:4px;border-radius:2px;background:#474e55;position:relative;margin-right:8px}
+.barra i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:2px;background:#00b8e6}
+.barra i::after{content:"";position:absolute;left:var(--v);top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#2fd9f5}
+.fig text{font:500 13px Inter,system-ui,sans-serif;fill:var(--tinta2)}
+.fig .claro{fill:#f3f5f7}
+
+/* computador */
+.pc{padding-block:clamp(40px,6vw,72px);border-bottom:1px solid var(--linha)}
+.pc>p{margin-top:12px;max-width:62ch;color:var(--tinta2)}
+.pc ol{padding-left:1.35em;color:var(--tinta2)}
+.pc .corpo{margin-top:22px}
+.janela{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:14px;padding:14px;border-radius:1rem;background:#eceef0;color:#16181b;font-size:14px;line-height:1.35;box-shadow:0 0 0 1px light-dark(#0a0b0d1f,transparent)}
+.janela header{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:500}
+.janela header span{display:grid;justify-items:center;gap:4px}
+.janela header svg{width:26px}
+.janela .azul{color:#0a6fd6}
+.mesa{position:relative;align-self:start;aspect-ratio:80/75;background:#fff linear-gradient(#d5d9dc 1px,transparent 1px) 0 -1px/100% 14.2857%;box-shadow:inset 0 0 0 1px #c5cace}
+.mesa::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#d5d9dc 1px,transparent 1px) -1px 0/12.5% 100%}
+.mesa i{position:absolute;left:0;right:0;top:10%;height:80%;box-shadow:0 0 0 1.5px #12a150}
+.janela .barra{margin:0 0 12px;gap:11px}
+.janela .barra i{background:#c5cace}
+.janela .barra i::before,.janela .barra i::after{background:#1672c9}
+.janela .linha{min-height:36px}
+.janela .linha b{flex:0 0 74px;min-height:28px;padding:0 10px;border-radius:.25rem;background:#fff;color:#16181b;box-shadow:inset 0 0 0 1px #aab0b6;font-size:15px}
+.janela .linha .chave{box-shadow:inset 0 0 0 2px #1672c9}
+.teclas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;text-align:center}
+.teclas span{padding:7px 4px;border-radius:.25rem;background:#fff;box-shadow:inset 0 0 0 1px #aab0b6}
+.teclas span:first-child{grid-column:1/-1}
+
+/* anotar */
+.anota{margin-top:28px;padding:20px 22px 22px;border-radius:1rem;background:var(--folha);box-shadow:var(--anel)}
+.anota fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.anota legend{float:left;min-width:150px;font-size:15px;color:var(--tinta2);padding:0}
+.seg{display:inline-flex;border-radius:.75rem;box-shadow:inset 0 0 0 1px var(--linha)}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-width:46px;min-height:44px;padding:0 12px;border-radius:.75rem;font-weight:500;font-size:15px;color:var(--tinta2)}
+.seg input:checked+span{background:var(--tinta);color:var(--fundo)}
+.seg input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:3px}
+
+/* problemas */
+.errado{padding-block:clamp(40px,6vw,72px)}
+.errado dl{margin-top:22px;border-top:1px solid var(--linha)}
+.errado dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 40px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.errado dt{font-weight:500}
+.errado dd{color:var(--tinta2);max-width:62ch}
+.errado .nota{margin-top:28px}
+
+@media(max-width:860px){
+  .abre .miolo,.antes,.corpo,.errado dl div{grid-template-columns:minmax(0,1fr)}
+  .antes p{padding-top:10px}
+  .corpo figure,.corpo .telas,.janela{max-width:440px}
+  .quatro{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .passo{grid-template-columns:minmax(0,1fr)}
+  .passo h2{padding-top:12px}
+  .anota legend{float:none;min-width:100%}
+  .seg span{min-width:48px;padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="abre">
+  <div class="miolo">
+    <div>
+      <h1>Gravar na DJ6</h1>
+      <p>DJ6 comum, celular Samsung e chapa de alumínio preto. Do zero ao primeiro cartão, sem cabo no celular: o USB só serve para computador.</p>
+      <p>Os botões estão com o nome que aparece no Engraver em português.</p>
+    </div>
+    <svg viewBox="0 0 520 372" role="img" aria-label="Desenho da DJ6 de frente: corpo com setas e prévia em cima, chave e fonte na lateral direita, anel do foco na ponta do laser e chapa sobre papelão na base do suporte, a uma distância de 3,5 a 6 centímetros do laser">
+      <defs><radialGradient id="brilho"><stop offset="0" stop-color="#00e3fe" stop-opacity=".55"/><stop offset="1" stop-color="#00e3fe" stop-opacity="0"/></radialGradient></defs>
+      <g fill="none" stroke="#8f969d" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M152 32H368L392 62H128Z" fill="#1b1e22"/>
+        <path d="M128 62H392V158a8 8 0 0 1-8 8H136a8 8 0 0 1-8-8Z" fill="#15171a"/>
+        <path d="M128 146H392"/>
+        <g fill="#0b0c0e"><rect x="251" y="42" width="18" height="9" rx="4.5"/><rect x="229" y="42" width="18" height="9" rx="4.5"/><rect x="273" y="42" width="18" height="9" rx="4.5"/><rect x="252" y="34.500" width="16" height="5" rx="2.500"/><rect x="250" y="53.500" width="20" height="6" rx="3"/></g>
+        <path d="M136 166V270M148 166V270M384 166V270M372 166V270"/>
+        <path d="M148 270H372L396 338H124Z" fill="#101215"/>
+        <path d="M124 338H396V345H124Z" fill="#1b1e22"/>
+        <path d="M178 284H342L356 326H164Z" stroke-dasharray="5 4"/>
+        <path d="M236 166V190H284V166M244 166V190M252 166V190M260 166V190M268 166V190M276 166V190" fill="#15171a"/>
+        <rect x="249" y="190" width="22" height="16" rx="2" fill="#0b0c0e"/>
+      </g>
+      <path d="M197 291H323L331 319H189Z" fill="#050506" stroke="#dfe3e6" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M189 320H331" stroke="#fff" stroke-width="2.600"/>
+      <circle cx="260" cy="305" r="15" fill="url(#brilho)"/>
+      <path d="M260 206V305" stroke="#00e3fe" stroke-width="2"/>
+      <ellipse cx="260" cy="305" rx="3.200" ry="1.700" fill="#c9f8ff"/>
+      <g stroke="#6a7178" stroke-width="1.2" fill="none">
+        <path d="M284 206V305M279 206H289M279 305H289"/>
+        <path d="M112 47H222M110 198H243M112 306H188"/>
+        <path d="M392 104H408M384 222H408"/>
+      </g>
+      <text x="291" y="243">3,5 a</text><text x="291" y="263">6 cm</text>
+      <g text-anchor="end"><text x="104" y="42">Setas</text><text x="104" y="62">e prévia</text><text x="102" y="194">Anel</text><text x="102" y="214">do foco</text><text x="104" y="302">Chapa sobre</text><text x="104" y="322">papelão</text></g>
+      <text x="414" y="100">Chave e</text><text x="414" y="120">fonte, na</text><text x="414" y="140">lateral</text>
+      <text x="414" y="227">Suporte</text>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="antes miolo" aria-labelledby="t-antes">
+  <h2 id="t-antes">Antes de ligar</h2>
+  <p><strong>Proteja os olhos.</strong> Óculos ou a proteção verde da caixa sempre que a luz azul estiver acesa, mesmo fraca. O metal reflete o feixe.</p>
+  <p><strong>Abra a janela.</strong> Ninguém olhando sem proteção, nem bicho por perto. Nunca grave PVC nem vinil: soltam gás tóxico.</p>
+  <p><strong>Fique ao lado até o fim.</strong> Separe papelão, fita crepe, um pano macio e uma chapa só para teste.</p>
+</section>
+
+<ol class="passos miolo">
+
+<li class="passo" id="montar"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Monte a máquina</h2>
+  <div class="corpo so"><ul>
+    <li>Encaixe o suporte embaixo do corpo. Se a sua veio com a proteção verde, ela vai na frente.</li>
+    <li>Use uma mesa firme. Se alguém esbarra na máquina, o laser desliga e a gravação se perde.</li>
+    <li>Ligue a fonte na lateral. Deixe a chave desligada e guarde o cabo USB.</li>
+  </ul></div>
+</div></li>
+
+<li class="passo" id="app"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Instale o Engraver em português</h2>
+  <div class="corpo so"><ol>
+    <li>Em Configurações, Segurança e privacidade, desligue o <strong>Bloqueador automático</strong>. É a trava do Samsung contra aplicativos de fora da loja.</li>
+    <li>Baixe o arquivo <strong>Engraver-1.2.4-portugues.apk</strong>, que está na conversa com o Claude, e toque nele.</li>
+    <li>Permita esta fonte e toque em Instalar.</li>
+    <li>Ligue o Bloqueador automático de novo.</li>
+    <li>Abra o Engraver. Aceite Localização e Dispositivos próximos. Em Fotos, escolha <strong>Permitir tudo</strong>: com acesso limitado, as imagens podem não abrir.</li>
+  </ol>
+  <p class="nota">É a versão 1.2.4 do fabricante, de novembro de 2026, feita para Android 15 ou mais novo. A Play Store ainda tem a 1.2.3, e por isso bloqueia. Só os textos foram traduzidos: o resto é igual ao original.</p></div>
+</div></li>
+
+<li class="passo" id="conectar"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Conecte o celular</h2>
+  <div class="corpo"><ul>
+    <li>Ligue o Bluetooth e a Localização do celular. Ligue a chave da máquina.</li>
+    <li>No app, toque em <kbd>Não conectado</kbd>, no alto à direita.</li>
+    <li>Toque em <strong>Engraver-000…</strong> na lista. O final é o número da sua máquina.</li>
+    <li>Deu certo quando aparece <strong>Conectado</strong> no alto da tela.</li>
+  </ul>
+  <div class="telas" role="img" aria-label="Duas telas do aplicativo: na inicial, o bonequinho à esquerda e Não conectado à direita; na lista de aparelhos, Engraver-000 seguido do número da máquina">
+    <div class="app"><header><svg viewBox="0 0 24 24" fill="#4fe3ff" aria-hidden="true"><circle cx="12" cy="7.500" r="4.500"/><path d="M3.500 21c0-5 3.600-7.500 8.500-7.500s8.500 2.500 8.500 7.500Z"/></svg><b>Não conectado</b></header><div class="linha" style="min-height:0"><span>Imagens</span><span>Câmera</span><span>Modelos</span></div></div>
+    <div class="app"><header>Máquinas próximas</header><div class="linha liga" style="min-height:0">Engraver-000A6B</div></div>
+  </div></div>
+</div></li>
+
+<li class="passo" id="imagens"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Salve as quatro imagens</h2>
+  <div class="corpo so"><ul>
+    <li>Estão na <a href="https://claude.ai/artifact/QMwoq3uGKRF8smRV5Lqukq">página do cartão</a>, numeradas na ordem de uso. Não passe pelo WhatsApp: ele comprime a imagem e borra as linhas finas.</li>
+    <li>Cada imagem é uma gravação separada. <kbd>Iniciar</kbd> grava só a que está aberta.</li>
+  </ul>
+  <div class="quatro" id="quatro"></div></div>
+</div></li>
+
+<li class="passo" id="foco"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Prenda o papelão e acerte o foco</h2>
+  <div class="corpo"><ul>
+    <li>Prenda um papelão liso na base da máquina, com fita. Ele fica ali até o fim.</li>
+    <li>Ponha a chapa de teste em cima, sem a película. Sobre ela, o cartão amarelo de foco que veio na caixa. Um papel branco também serve.</li>
+    <li>Coloque os óculos. Com a máquina ligada, o laser fica aceso bem fraco e parado num canto. Leve o ponto até o cartão amarelo com as setas.</li>
+    <li>Gire devagar o anel na ponta do laser até o ponto ficar o menor possível. Não mexa mais nele.</li>
+  </ul>
+  <figure class="fig"><svg viewBox="0 0 400 150" role="img" aria-label="Dois exemplos do ponto de luz na chapa: grande e borrado está fora de foco; pequeno e nítido está em foco">
+    <defs><radialGradient id="borrao"><stop offset="0" stop-color="#00e3fe" stop-opacity=".75"/><stop offset=".55" stop-color="#00e3fe" stop-opacity=".3"/><stop offset="1" stop-color="#00e3fe" stop-opacity="0"/></radialGradient></defs>
+    <g fill="#0b0c0e" stroke="#9aa1a8"><rect x="1" y="1" width="188" height="112" rx="8"/><rect x="211" y="1" width="188" height="112" rx="8"/></g>
+    <circle cx="95" cy="57" r="30" fill="url(#borrao)"/><circle cx="305" cy="57" r="10" fill="url(#borrao)"/><circle cx="305" cy="57" r="2.600" fill="#c9f8ff"/>
+    <g text-anchor="middle"><text x="95" y="138">Continue girando</text><text x="305" y="138">Pare aqui</text></g>
+  </svg></figure></div>
+</div></li>
+
+<li class="passo" id="lugar"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Marque o lugar do cartão</h2>
+  <div class="corpo"><ul>
+    <li>Tire a chapa e deixe só o papelão. No app, toque em <kbd>Imagens</kbd>, escolha <strong class="arq">1-lugar-do-cartao</strong> e toque em <kbd>Avançar</kbd> duas vezes.</li>
+    <li>Tem que aparecer <strong>Largura 80</strong> e <strong>Altura 60</strong>. Não digite nada e não arraste o desenho: as quatro imagens abrem sozinhas no mesmo lugar.</li>
+    <li>Toque no alfinete. A luz fraca desenha um retângulo, que tem que cair inteiro no papelão.</li>
+    <li>Toque em <kbd>Avançar</kbd>. Em <strong>Material</strong>, escolha <strong>Cortiça</strong>. Toque em <kbd>Iniciar</kbd> e fique ao lado.</li>
+    <li>Encaixe uma chapa no contorno queimado. A linha tem que sobrar igual em cima, à esquerda e embaixo.</li>
+  </ul>
+  <div class="telas">
+    <div class="app" role="img" aria-label="Tela de tamanho: Largura 80, Altura 60 e o botão do alfinete"><header>Preparar imagem <b>Avançar</b></header>
+      <div class="linha">Largura<b>80</b></div><div class="linha">Altura<b>60</b></div>
+      <div class="pino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21.500S4.800 15 4.800 9.700a7.200 7.200 0 0 1 14.400 0C19.200 15 12 21.500 12 21.500Z"/><circle cx="12" cy="9.700" r="2.600"/></svg></div></div>
+    <figure class="fig"><svg id="encaixe" viewBox="0 0 400 262" role="img" aria-label="Chapa encaixada no contorno queimado no papelão: a linha aparece igual em cima, à esquerda e embaixo; à direita a chapa passa 8 milímetros da linha"></svg>
+      <figcaption>À direita não há linha: a chapa passa 8 mm. É assim mesmo.</figcaption></figure>
+  </div></div>
+</div></li>
+
+<li class="passo" id="teste"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Faça o teste</h2>
+  <div class="corpo"><ul>
+    <li>Encaixe no contorno uma chapa que possa estragar. No app: <kbd>Imagens</kbd>, <strong class="arq">2-teste</strong>, <kbd>Avançar</kbd> três vezes.</li>
+    <li>Arraste <strong>Potência do laser</strong> até 100 e <strong>Velocidade</strong> até 80. Toque em <kbd>Iniciar</kbd>.</li>
+    <li>Passe um pano com álcool. Saiu prata limpo e por igual? Esse é o seu ajuste.</li>
+    <li>Sobrou preto? Gire a chapa meia volta, encaixe de novo e grave com 60. Depois vire a chapa e use 40 e 20. Número menor é laser mais lento, e mais forte.</li>
+    <li>Amarelou ou ficou áspero? Suba para 90.</li>
+    <li>Veja também qual letra saiu melhor, A, B ou C: pontos separados, linhas sem encostar e metal cheio por igual.</li>
+  </ul>
+  <div class="telas">
+    <div class="app" role="img" aria-label="Tela de ajustes: Potência do laser 100, Velocidade 80, Repetições 1 e o botão Iniciar"><header>Ajustes <b>Iniciar</b></header>
+      <div class="barra"><div>Potência do laser 100%</div><i style="--v:100%"></i></div>
+      <div class="barra"><div>Velocidade 80%</div><i style="--v:80%"></i></div>
+      <div class="barra"><div>Repetições 1</div><i style="--v:4%"></i></div></div>
+    <figure class="fig"><svg id="chapa-teste" viewBox="0 0 400 156" role="img" aria-label="A chapa de teste dos dois lados. De um lado, 80 e, com a chapa girada, 60. Do outro lado, 40 e 20"></svg>
+      <figcaption>Pare no primeiro que sair limpo. A DAJA indica 80 numa tabela e de 50 a 10 no manual, então é normal ter que descer.</figcaption></figure>
+  </div></div>
+  <div class="anota"><h3>Anote o seu resultado</h3>
+    <fieldset><legend>Velocidade</legend><div class="seg" id="s-speed"></div></fieldset>
+    <fieldset><legend>Melhor letra</legend><div class="seg" id="s-letra"></div></fieldset>
+  </div>
+</div></li>
+
+<li class="passo" id="frente"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Grave a frente</h2>
+  <div class="corpo"><ul>
+    <li>Na <a href="https://claude.ai/artifact/QMwoq3uGKRF8smRV5Lqukq">página do cartão</a>, preencha os dados da pessoa, escolha a letra <strong class="v-letra">do seu teste</strong> e baixe a frente.</li>
+    <li>Encaixe uma chapa nova no contorno. No app: <kbd>Imagens</kbd>, <strong class="arq">3-frente</strong>, <kbd>Avançar</kbd> três vezes.</li>
+    <li>Potência do laser 100, Velocidade <strong class="v-speed">do seu teste</strong>, <kbd>Iniciar</kbd>. O app sempre abre com outros números: confira toda vez.</li>
+    <li>Não encoste na mesa até aparecer <strong>Gravação concluída</strong>.</li>
+    <li>Sobrou preto? No fim aparece o botão <kbd>Repetir</kbd>. Toque nele antes de tirar a chapa do lugar.</li>
+  </ul>
+  <figure class="fig"><svg id="chapa-frente" viewBox="0 0 400 262" role="img" aria-label="A frente gravada, com a chapa ainda encaixada no contorno do papelão"></svg></figure></div>
+</div></li>
+
+<li class="passo" id="verso"><button class="feito" type="button" aria-pressed="false"></button><div>
+  <h2>Grave o verso</h2>
+  <div class="corpo"><ul>
+    <li>Vire a mesma chapa de lado, como página de livro, e encaixe no contorno. A borda de cima continua em cima.</li>
+    <li>No app: <kbd>Imagens</kbd>, <strong class="arq">4-verso</strong>, <kbd>Avançar</kbd> três vezes, os mesmos números e <kbd>Iniciar</kbd>.</li>
+    <li>Limpe com um pano macio e álcool, sem esfregar com força.</li>
+    <li>Desligue a chave e tire a fonte da tomada.</li>
+  </ul>
+  <figure class="fig"><svg id="vira" viewBox="0 0 400 150" role="img" aria-label="A chapa vira de lado, como página de livro: da frente com o nome para o verso com o símbolo"></svg></figure></div>
+</div></li>
+</ol>
+
+<section class="pc miolo" id="computador" aria-labelledby="t-pc">
+  <h2 id="t-pc">Pelo computador</h2>
+  <p>Se o aplicativo não rodar no seu celular. As imagens e a ordem são as mesmas. Grave tudo pelo mesmo programa, até o contorno: a posição muda um pouco de um para o outro.</p>
+  <div class="corpo"><ol>
+    <li>No Windows, abra o pendrive da caixa. Em 01_Windows, driver, Windows10_Driver, abra <strong>CP210xVCPInstaller_x64</strong> e vá até o fim.</li>
+    <li>Baixe e abra o programa da DAJA, pelo botão abaixo. Ele se instala sozinho. O antivírus pode estranhar; o manual avisa.</li>
+    <li>Ligue a máquina na tomada, depois o cabo USB no computador. Abra o programa e clique em <kbd>Connecting</kbd>. O ícone fica azul.</li>
+    <li>Clique em <kbd>Open picture</kbd> e escolha a imagem. Ela entra sozinha no centro, com 80&nbsp;×&nbsp;60&nbsp;mm. Não digite nada e não arraste.</li>
+    <li><kbd>Preview Position</kbd> desenha o retângulo de luz. Clique de novo para parar.</li>
+    <li>Carving power 100. Carving speed 90 no papelão, 80 no primeiro teste e <strong class="v-speed">do seu teste</strong> no cartão. Clique em <kbd>Start</kbd>.</li>
+  </ol>
+  <div class="janela" role="img" aria-label="Janela do programa de computador: Open picture no alto à esquerda e Connecting no alto à direita; ao lado da área de gravação, Carving power 100, Carving speed 80, Width 80, High 60, Preview Position, Start e Stop">
+    <header><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.500"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Open picture</span><span class="azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M9.500 6.500 12 4l2.500 2.500M12 16l-5-3.500V9.500M12 13.500l5-3V8"/><circle cx="12" cy="20.500" r="1.600"/><path d="M5.800 7.300h2.400v2.400H5.800zM17 6.800v.1"/></svg>Connecting</span></header>
+    <div class="mesa"><i></i></div>
+    <div><div class="barra"><div>Carving power: 100%</div><i style="--v:100%"></i></div>
+      <div class="barra"><div>Carving speed: 80%</div><i style="--v:80%"></i></div>
+      <div class="linha">Width:<b>80</b></div><div class="linha">High:<b>60</b></div>
+      <div class="teclas"><span>Preview Position</span><span>Start</span><span>Stop</span></div></div>
+  </div></div>
+  <div class="acoes"><a class="botao" href="https://drive.google.com/file/d/1Lvxyd3IXCgLR1O-oXYFBW4yr-5x69Qvq/view">Programa para Windows</a><a class="botao leve" href="https://drive.google.com/drive/folders/1H52tqyUDA-ptTQL6F77a7EnPGxdyu_w5">Driver e versão para Mac</a></div>
+</section>
+
+<section class="errado miolo" aria-labelledby="t-errado">
+  <h2 id="t-errado">Se der errado</h2>
+  <dl>
+    <div><dt>O Engraver não instala</dt><dd>Veja se o Bloqueador automático está desligado. Se já houver outro Engraver no celular, desinstale antes. Se o Play Protect avisar que não conhece o aplicativo, toque em Mais detalhes e em Instalar mesmo assim.</dd></div>
+    <div><dt>O app fecha ou não acha a máquina</dt><dd>Veja se o Bluetooth e a Localização estão ligados e fique ao lado da máquina. Se continuar, use o <a href="#computador">computador</a>.</dd></div>
+    <div><dt>Avançar não anda</dt><dd>O app só avança conectado. Toque em Não conectado e escolha a máquina.</dd></div>
+    <div><dt>O app está em inglês</dt><dd>Nesse caso é o original. Imagens é Pictures, Avançar é Next step, Altura é Height, Potência é Laser Power, Velocidade é Engraving Speed e Iniciar é Start.</dd></div>
+    <div><dt>A imagem não abre</dt><dd>Em Configurações, Aplicativos, Engraver, Permissões, Fotos, escolha Permitir tudo.</dd></div>
+    <div><dt>Não marcou nada</dt><dd>Quase sempre é foco. Depois, película na chapa ou velocidade alta demais.</dd></div>
+    <div><dt>Linha grossa ou borrada</dt><dd>Refaça o foco e veja se a mesa balança.</dd></div>
+    <div><dt>O laser treme e não anda</dt><dd>Desligue a máquina, leve o laser com a mão até o meio e ligue de novo.</dd></div>
+    <div><dt>Não aparece 80 × 60</dt><dd>Volte e abra a imagem de novo, sem tocar no desenho. Se continuar, baixe outra vez: ela foi comprimida no caminho.</dd></div>
+    <div><dt>A chapa não encaixa no contorno</dt><dd>Ela tem que encostar nas linhas de cima e de baixo ao mesmo tempo. Se não encosta, não é de 86 × 54 mm. Não grave: meça e peça o arquivo no tamanho certo.</dd></div>
+  </dl>
+  <p class="nota">Feito com o <a href="https://drive.google.com/file/d/1GJKiHLjsio1KqE1POKQBCvgGvvVnYYWh/view">manual oficial da DJ6</a>, a tabela de ajustes da DAJA, a versão 1.2.4 do aplicativo e a 2.2.0 do programa de computador. Nada foi testado na sua máquina.</p>
+</section>
+</main>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const SIMBOLO = 'M5.8 12.5Q6.0 13.4 6.0 14.0Q6.1 14.6 6.0 15.1Q5.9 15.6 5.8 16.1Q5.6 16.5 5.3 16.9Q5.0 17.3 4.6 17.5Q4.2 17.8 3.7 17.9Q3.3 18.0 2.8 17.9Q2.3 17.9 1.9 17.7Q1.5 17.5 1.2 17.2Q0.9 17.0 0.7 16.6Q0.5 16.3 0.3 15.9Q0.2 15.5 0.2 15.1Q0.2 14.7 0.3 14.0Q0.5 13.3 1.2 12.2Q1.8 11.2 2.0 10.7Q2.2 10.2 2.2 9.7Q2.3 9.1 2.1 8.5Q1.9 8.0 1.6 7.6Q1.4 7.3 1.1 7.0Q0.7 6.7 -0.2 6.2Q-1.1 5.8 -2.3 5.4Q-3.5 5.1 -4.6 5.0Q-5.7 5.0 -6.3 5.2Q-6.9 5.3 -7.4 5.6Q-7.8 5.9 -8.2 6.3Q-8.5 6.7 -8.6 7.2Q-8.7 7.7 -8.7 8.1Q-8.6 8.5 -8.5 8.9Q-8.3 9.3 -7.5 10.3Q-6.7 11.4 -6.4 11.7Q-6.2 12.1 -6.1 12.6Q-6.0 13.0 -6.1 13.4Q-6.2 13.9 -6.4 14.3Q-6.7 14.6 -7.1 14.9Q-7.5 15.2 -8.1 15.2Q-8.6 15.3 -9.2 15.2Q-9.8 15.2 -10.4 15.0Q-10.9 14.8 -11.5 14.5Q-12.0 14.1 -12.5 13.7Q-13.1 13.3 -13.5 12.9Q-13.9 12.4 -14.3 11.9Q-14.6 11.4 -14.9 10.8Q-15.2 10.2 -15.4 9.6Q-15.7 9.0 -15.8 8.3Q-15.9 7.7 -15.9 6.5Q-16.0 5.4 -15.8 4.1Q-15.6 2.9 -15.2 1.4Q-14.8 -0.0 -14.2 -1.5Q-13.6 -2.9 -13.1 -3.8Q-12.6 -4.7 -12.0 -5.4Q-11.4 -6.1 -10.7 -6.7Q-10.0 -7.2 -9.3 -7.5Q-8.5 -7.8 -7.7 -7.9Q-7.0 -8.0 -6.2 -7.9Q-5.5 -7.9 -4.7 -7.6Q-4.0 -7.4 -3.3 -7.0Q-2.5 -6.6 -2.0 -6.2Q-1.5 -5.8 -1.0 -5.3Q-0.5 -4.8 1.7 -2.3Q3.8 0.2 4.3 0.7Q4.8 1.1 5.3 1.4Q5.7 1.7 6.2 1.9Q6.7 2.0 7.2 2.1Q7.7 2.1 8.2 1.9Q8.6 1.7 8.9 1.4Q9.2 1.1 9.4 0.8Q9.5 0.5 9.6 0.2Q9.7 -0.1 9.7 -0.8Q9.6 -1.6 9.4 -2.3Q9.1 -3.0 8.5 -3.7Q8.0 -4.4 7.4 -4.9Q6.8 -5.4 6.1 -5.8Q5.3 -6.2 3.0 -7.1Q0.6 -7.9 -0.1 -8.3Q-0.8 -8.6 -1.5 -9.2Q-2.1 -9.7 -2.5 -10.4Q-2.9 -11.1 -3.1 -11.7Q-3.2 -12.2 -3.2 -12.8Q-3.2 -13.3 -3.1 -13.9Q-2.9 -14.5 -2.6 -15.0Q-2.3 -15.5 -1.9 -16.0Q-1.5 -16.4 -1.0 -16.8Q-0.5 -17.1 0.1 -17.4Q0.7 -17.7 1.4 -17.8Q2.0 -17.9 2.6 -18.0Q3.2 -18.0 3.8 -17.9Q4.4 -17.8 5.0 -17.6Q5.6 -17.4 6.2 -17.1Q6.8 -16.8 7.3 -16.5Q7.9 -16.1 8.4 -15.6Q8.9 -15.2 9.3 -14.7Q9.8 -14.1 10.1 -13.5Q10.5 -12.9 11.0 -11.7Q11.5 -10.5 12.0 -8.4Q12.5 -6.2 12.7 -5.3Q13.0 -4.4 13.3 -3.6Q13.7 -2.7 14.5 -1.1Q15.2 0.5 15.5 1.3Q15.8 2.0 15.9 2.6Q16.0 3.2 16.0 3.8Q15.9 4.4 15.8 4.9Q15.7 5.5 15.5 6.0Q15.2 6.4 14.9 6.8Q14.6 7.2 14.2 7.5Q13.9 7.8 13.4 8.0Q13.0 8.3 12.5 8.4Q12.1 8.5 11.5 8.6Q11.0 8.6 10.5 8.6Q10.0 8.5 9.5 8.3Q9.0 8.2 8.5 7.9Q7.9 7.7 7.1 7.1Q6.3 6.4 5.4 5.5Q4.6 4.6 3.8 3.6Q3.1 2.6 1.7 0.5Q0.3 -1.7 -0.2 -2.3Q-0.7 -2.9 -1.2 -3.4Q-1.8 -3.9 -2.4 -4.2Q-3.0 -4.5 -3.5 -4.6Q-4.0 -4.7 -4.5 -4.7Q-5.0 -4.8 -5.4 -4.7Q-5.9 -4.6 -6.3 -4.4Q-6.7 -4.2 -7.1 -4.0Q-7.4 -3.7 -7.7 -3.4Q-7.9 -3.0 -8.1 -2.7Q-8.2 -2.3 -8.2 -1.9Q-8.2 -1.5 -8.1 -1.2Q-8.0 -0.8 -7.9 -0.5Q-7.7 -0.2 -7.1 0.4Q-6.5 1.0 -5.8 1.4Q-5.1 1.8 -2.8 3.0Q-0.4 4.1 0.3 4.6Q1.0 5.1 1.6 5.7Q2.2 6.2 2.9 7.0Q3.6 7.8 4.1 8.8Q4.7 9.7 5.1 10.6Q5.5 11.6 5.8 12.5Z';
+  const chapa = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#0b0c0e" stroke="#c3c8cd" stroke-width="1.5"/>`;
+  const simbolo = (x, y, k, cor = '#c9ced3') => `<g transform="translate(${x} ${y}) scale(${k})" fill="${cor}"><path d="${SIMBOLO}"/><circle cx="-2.63" cy="-.87" r="2.03"/></g>`;
+
+  /* tudo no mesmo lugar: papelao, contorno queimado e chapa. K = pontos por mm */
+  const lugar = (x, y, K, o = {}) => {
+    const X = (v) => +(x + v * K).toFixed(2), Y = (v) => +(y + v * K).toFixed(2), g = 0.45, r = 3.2 + g;
+    const queima = `<path d="M${X(78)} ${Y(-g)}H${X(r - g)}A${r * K} ${r * K} 0 0 0 ${X(-g)} ${Y(r - g)}V${Y(54 + g - r)}A${r * K} ${r * K} 0 0 0 ${X(r - g)} ${Y(54 + g)}H${X(78)}" fill="none" stroke="#3d2a17" stroke-width="${(2 * g * K).toFixed(2)}"/>`;
+    const placa = o.vazio ? '' : `<rect x="${X(0)}" y="${Y(0)}" width="${86 * K}" height="${54 * K}" rx="${3.2 * K}" fill="#0b0c0e"/>`;
+    return queima + placa + (o.dentro ? o.dentro(X, Y) : '');
+  };
+  const papelao = (w, h, r) => `<rect width="${w}" height="${h}" rx="${r}" fill="#cdb28a"/>`;
+  const frente = (K) => (X, Y) =>
+    simbolo(X(43), Y(13.2), 0.233 * K) + `<g stroke="#c9ced3" stroke-width="${0.5 * K}"><path d="M${X(17.4)} ${Y(27)}H${X(68.6)}M${X(9)} ${Y(44.2)}h${19 * K}M${X(41)} ${Y(44.2)}H${X(77)}"/></g>`;
+  const verso = (K) => (X, Y) => simbolo(X(43), Y(27), K);
+  const faixa = (X, Y, K, ponta) =>
+    [0, 1, 2].map((j) => {
+      const a = [ponta ? 76 : 10, ponta ? 48.7 - j * 16.4 : 5.3 + j * 16.4], s = ponta ? -1 : 1;
+      return `<path d="M${X(a[0])} ${Y(a[1])}H${X(a[0] + s * 11.8)}" stroke="#c9ced3" stroke-width="${(0.45 + j * 0.2) * K}"/><g transform="rotate(${ponta ? 180 : 0} ${X(a[0] + s * 8)} ${Y(a[1] + s * 7.4)})">` + simbolo(X(a[0] + s * 8), Y(a[1] + s * 7.4), 0.25 * K) + '</g>';
+    }).join('');
+
+  /* as quatro imagens e onde cada uma vai */
+  $('#quatro').innerHTML = [
+    ['Papelão', 'O laser desenha o lugar do cartão.', { vazio: true }],
+    ['Chapa de teste', 'Mostra a velocidade certa. Não faz parte do cartão.', { dentro: (X, Y) => faixa(X, Y, 1.9) }],
+    ['Chapa boa', 'A frente do cartão.', { dentro: frente(1.9) }],
+    ['A mesma chapa, virada', 'O verso do cartão.', { dentro: verso(1.9) }],
+  ]
+    .map(([onde, que, o], i) => `<div><svg viewBox="0 0 200 140" aria-hidden="true">${papelao(200, 140, 10)}${lugar(18, 18.7, 1.9, o)}</svg><h3><span>${i + 1}</span>${onde}</h3><p>${que}</p></div>`)
+    .join('');
+
+  const cota = (x1, x2, y, t) => `<g stroke="#3d2a17" stroke-width="1.4" fill="none"><path d="M${x1} ${y - 5}v10M${x2} ${y - 5}v10M${x1} ${y}H${x2}"/></g><text x="${x2 + 6}" y="${y + 4.5}" style="fill:#3d2a17">${t}</text>`;
+  $('#encaixe').innerHTML = papelao(400, 262, 12) + lugar(24, 32, 3.8, {}) + cota(24 + 78 * 3.8, 24 + 86 * 3.8, 16, '8 mm');
+  $('#chapa-frente').innerHTML = papelao(400, 262, 12) + lugar(24, 28, 3.8, { dentro: frente(3.8) });
+
+  /* a chapa de teste, dos dois lados */
+  const lado = (x, nums) => {
+    const K = 2.1, X = (v) => +(x + v * K).toFixed(2), Y = (v) => +(2 + v * K).toFixed(2);
+    return chapa(x, 2, 86 * K, 54 * K, 3.2 * K) + faixa(X, Y, K) + faixa(X, Y, K, true) + `<g text-anchor="middle"><text x="${X(15.9)}" y="138">${nums[0]}</text><text x="${X(70.1)}" y="138">${nums[1]}</text></g>`;
+  };
+  $('#chapa-teste').innerHTML = lado(2, [80, 60]) + lado(217, [40, 20]);
+
+  /* virar de lado */
+  $('#vira').innerHTML =
+    chapa(2, 12, 158, 99, 6) +
+    chapa(240, 12, 158, 99, 6) +
+    simbolo(81, 36.3, 0.43) +
+    '<g stroke="#c9ced3" stroke-width="1.6"><path d="M35 62h92M18.500 94h35M77.500 94h66"/></g>' +
+    simbolo(319, 61.5, 1.84) +
+    '<g fill="none" stroke="var(--feixe)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M174 74C182 48 214 48 226 68"/><path d="M227.500 57.500 226.500 69.500 215.500 66"/></g>' +
+    '<g text-anchor="middle"><text x="81" y="138">Frente</text><text x="319" y="138">Verso</text></g>';
+
+  /* passos feitos e anotacoes ficam guardados neste celular */
+  const CHAVE = 'zirtuno-dj6';
+  let e = { feitos: [], speed: '', letra: '' };
+  try {
+    e = { ...e, ...JSON.parse(localStorage.getItem(CHAVE) || '{}') };
+  } catch {}
+  const guarda = () => {
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(e));
+    } catch {}
+  };
+  const seg = (alvo, nome, itens) => {
+    $(alvo).innerHTML = itens
+      .map((v) => `<label><input type="radio" name="${nome}" id="${nome}-${v}" value="${v}"${String(e[nome]) === String(v) ? ' checked' : ''}><span>${v}</span></label>`)
+      .join('');
+    $(alvo).addEventListener('change', (ev) => {
+      e[nome] = ev.target.value;
+      guarda();
+      mostra();
+    });
+  };
+  const mostra = () => {
+    $$('.v-speed').forEach((n) => (n.textContent = e.speed || 'do seu teste'));
+    $$('.v-letra').forEach((n) => (n.textContent = e.letra || 'do seu teste'));
+    $$('.passo').forEach((p, i) => {
+      const feito = e.feitos.includes(p.id);
+      const b = p.querySelector('.feito');
+      b.setAttribute('aria-pressed', feito);
+      b.setAttribute('aria-label', `Passo ${i + 1}: ${p.querySelector('h2').textContent}. ${feito ? 'Feito' : 'Marcar como feito'}`);
+    });
+  };
+  seg('#s-speed', 'speed', [90, 80, 60, 40, 20]);
+  seg('#s-letra', 'letra', ['A', 'B', 'C']);
+  $$('.passo').forEach((p, i) => {
+    const b = p.querySelector('.feito');
+    b.innerHTML = `<span>${i + 1}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 8.200 14.500 16 6"/></svg>`;
+    b.addEventListener('click', () => {
+      e.feitos = e.feitos.includes(p.id) ? e.feitos.filter((x) => x !== p.id) : [...e.feitos, p.id];
+      guarda();
+      mostra();
+    });
+  });
+  mostra();
+}
+</script>
+</body>
+</html>

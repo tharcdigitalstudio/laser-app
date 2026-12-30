@@ -1,0 +1,7 @@
+# nunca enviar: chave de assinatura e pacotes
+aplicativo/chave/
+*.jks
+*.keystore
+*.apk
+*.idsig
+*.zip

@@ -1,0 +1,16 @@
+/* Icones da interface (P.icone, Phosphor): sao desenhos cheios, nao de traco como os do resto do app */
+svg.ph{fill:currentColor;stroke:none}
+svg.ph path{fill:currentColor}
+/* o segundo tom (duotone) so aparece nos quadradinhos das linhas, nos ladrilhos e na aba em que se esta */
+svg.ph .t{display:none}
+.leva em svg.ph .t,.ladrilho em svg.ph .t,#abas [aria-selected=true] svg.ph .t{display:inline;fill:var(--laser);opacity:.24}
+.excluir em svg.ph .t{fill:currentColor}
+/* onde o icone e pequeno, um fio a mais para nao sumir (a medida e a da caixa de 256) */
+.peca b i svg.ph,.r-topo svg.ph,.passo svg.ph{stroke:currentColor;stroke-width:4}
+.marca-ok svg.ph{stroke:currentColor;stroke-width:12}
+.linha .sim svg.ph{stroke:currentColor;stroke-width:8}
+/* o desenho da maquina e feito de traco, com o mesmo peso dos outros */
+svg.ph.traco{fill:none}
+svg.ph.traco path{fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+svg.ph.traco .t{stroke:none}
+.leva em svg.ph.traco .t,.ladrilho em svg.ph.traco .t,#abas [aria-selected=true] svg.ph.traco .t{fill:var(--laser)}
